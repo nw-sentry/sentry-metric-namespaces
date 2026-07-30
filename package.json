@@ -1,0 +1,14 @@
+{
+  "name": "sentry-metric-namespaces",
+  "version": "1.0.0",
+  "description": "List distinct Sentry Application Metric names and their event counts for an organization",
+  "type": "module",
+  "main": "list-metric-namespaces.js",
+  "scripts": {
+    "start": "node list-metric-namespaces.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,4 @@
+# Sentry API token — never commit this
+.api-key
+
+node_modules/
