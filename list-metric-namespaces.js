@@ -6,6 +6,8 @@
  * organization, together with the number of events sent within each namespace
  * over the lookback window (default: the last 7 days).
  *
+ * Usage:
+ *   node list-metric-namespaces.js [org-slug] [--days N]
  *
  * Auth: reads a Sentry API token from `.api-key` in the repo root
  * (override with SENTRY_TOKEN or SENTRY_TOKEN_FILE).
