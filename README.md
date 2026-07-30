@@ -32,22 +32,3 @@ node list-metric-namespaces.js your-org > out.txt # results to stdout, summary t
 
 Overridable via env: `SENTRY_ORG`, `SENTRY_DAYS`, `SENTRY_PROJECT` (`-1` = all),
 `SENTRY_TOKEN`, `SENTRY_TOKEN_FILE`, `SENTRY_BASE_URL`.
-
-<details>
-<summary>How it works</summary>
-
-Application Metrics are EAP trace items in the `tracemetrics` dataset, each
-carrying its series name in the reserved attribute `metric.name`. The script
-groups by that attribute:
-
-```
-GET /api/0/organizations/{org}/events/?dataset=tracemetrics
-    &field=metric.name&field=count(metric.name)
-```
-
-The non-aggregate `metric.name` is the implicit groupby; `count(metric.name)` is
-the sampling-extrapolated event count. Results are paged with an offset cursor
-(100/page) and deduped by name, since a single query caps at ~1000 rows and
-aggregated pages can overlap at boundaries.
-
-</details>
