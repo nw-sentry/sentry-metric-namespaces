@@ -12,9 +12,9 @@ node list-metric-namespaces.js your-org-slug
 
 ```
 Application Metric namespaces in "your-org" (all projects, last 7d): 34
-ui.element.load_time     710,413
-browser.web_vital.lcp    255,108
-request.duration         129,961
+add_to_cart       710,413
+checkout_clicked  255,108
+button_pressed    129,961
 ...
 ```
 
